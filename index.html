@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>VimGo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">VimGo</p>
+          <h1>囲碁を遊ぶように、移動を覚える。</h1>
+        </div>
+        <div class="stats" aria-label="成長ログ">
+          <span><strong id="solvedCount">0</strong>問</span>
+          <span><strong id="moveCount">0</strong>手</span>
+          <span><strong id="hjklCount">0</strong>hjkl</span>
+        </div>
+      </header>
+
+      <section class="game-layout">
+        <aside class="side-panel puzzle-panel" aria-label="問題">
+          <div class="panel-head">
+            <span class="label">詰碁</span>
+            <select id="puzzleSelect" aria-label="問題を選択"></select>
+          </div>
+          <h2 id="puzzleTitle"></h2>
+          <p id="puzzleGoal" class="goal-text"></p>
+          <div class="teacher" aria-live="polite">
+            <div class="cat" aria-hidden="true">
+              <span class="ear left"></span>
+              <span class="ear right"></span>
+              <span class="face">
+                <i class="eye left"></i>
+                <i class="eye right"></i>
+                <i class="mouth">w</i>
+              </span>
+              <span class="paw">q</span>
+            </div>
+            <p id="teacherMessage">石を置きたい交点までカーソルを動かして、Enterで着手だよ。</p>
+          </div>
+          <div class="actions">
+            <button id="hintButton" type="button">ヒント</button>
+            <button id="resetButton" type="button">やり直し</button>
+          </div>
+        </aside>
+
+        <section class="board-zone" aria-label="碁盤">
+          <div class="board-toolbar">
+            <div class="segmented" role="group" aria-label="盤サイズ">
+              <button class="size-button" data-size="4" type="button">4</button>
+              <button class="size-button active" data-size="9" type="button">9</button>
+              <button class="size-button" data-size="13" type="button">13</button>
+              <button class="size-button" data-size="19" type="button">19</button>
+            </div>
+            <div class="board-actions">
+              <button id="relativeButton" class="active" type="button" aria-pressed="true">相対ON</button>
+              <button id="passButton" type="button" title="パス">Pass</button>
+            </div>
+          </div>
+          <div id="board" class="board" role="application" aria-label="VimGo board" tabindex="0"></div>
+        </section>
+
+        <aside class="side-panel log-panel" aria-label="ログ">
+          <div class="panel-head">
+            <span class="label">成長ログ</span>
+            <button id="clearLogButton" type="button">消去</button>
+          </div>
+          <ul id="growthLog" class="growth-log"></ul>
+        </aside>
+      </section>
+
+      <footer class="command-dock">
+        <div class="command-row">
+          <span class="prompt">:</span>
+          <input
+            id="commandInput"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            inputmode="text"
+            placeholder="5j / 3l / gg / w / Enter"
+            aria-label="VimGo command"
+          />
+          <button id="runButton" type="button">実行</button>
+        </div>
+        <div class="quick-controls" aria-label="スマホ操作">
+          <button data-cmd="gg" type="button">gg</button>
+          <button data-cmd="k" type="button">k</button>
+          <button data-cmd="G" type="button">G</button>
+          <button data-cmd="h" type="button">h</button>
+          <button data-cmd="Enter" class="place" type="button">置く</button>
+          <button data-cmd="l" type="button">l</button>
+          <button data-cmd="0" type="button">0</button>
+          <button data-cmd="j" type="button">j</button>
+          <button data-cmd="$" type="button">$</button>
+        </div>
+        <div id="historyChips" class="history-chips" aria-label="コマンド履歴"></div>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
